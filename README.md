@@ -1,0 +1,26 @@
+# Veer Kit
+
+The Veer App Kit lets programs written in [Veer](https://github.com/Rhyslos/Veer) open windows, show screens, draw, and play sound: everything a desktop app needs, starting with Windows.
+
+Veer itself stays small and made for games. Apps get what they need from this library on the side, brought in with `import`, so the language never grows to fit them.
+
+```
+import Window, Label from "app";
+
+Window main: new Window { title: "Hello", size: [320, 120] };
+main.show(new Label { text: "Hello from Veer" });
+end
+```
+
+## Where it stands
+
+**Being designed.** Nothing is built yet. The first design is in [DESIGN.md](DESIGN.md), and the questions still to answer are in [OPEN.md](OPEN.md).
+
+## What's here
+
+| File | What it holds |
+| --- | --- |
+| [DESIGN.md](DESIGN.md) | The design so far: windows, parts, drawing, text editing, sound, networking, and the layer underneath. |
+| [OPEN.md](OPEN.md) | Questions still to decide, each with a recommendation. |
+| [DECISIONS.md](DECISIONS.md) | Every decision, each with its date and reason. |
+| [CLAUDE.md](CLAUDE.md) | Working notes for Claude sessions. |
