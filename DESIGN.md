@@ -222,7 +222,7 @@ module Clock like Canvas {
 }
 ```
 
-Veer says a call names all its values or none, so drawing calls with options name every value. That's long for drawing; see [OPEN.md](OPEN.md).
+Veer says a call names all its values or none, so drawing calls with options name every value. That's long for drawing; see [OPEN.md](OPEN.md), question 1.
 
 | Canvas tool | Draws |
 | --- | --- |

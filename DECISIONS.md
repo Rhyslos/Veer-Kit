@@ -7,3 +7,5 @@ Decisions about the language itself live in [Veer's own DECISIONS.md](https://gi
 | # | Date | Decision | Why |
 | --- | --- | --- | --- |
 | 1 | 2026-12-03 | **The App Kit lives in its own repository, Veer-Kit,** apart from Veer and the engine. | The project lead's decision: Veer stays small and game-first (Veer's decision 116), and apps get what they need from a library on the side. |
+| 2 | 2026-12-03 | **The Kit adds no words to Veer: no `class` or `object`.** Apps use modules, as games do: a template module is made with `new`, and a `single module` is one of a kind. | The project lead's decision, after weighing `class` and `object` for people used to other languages. A library can't add words (Veer's rulebook section 18, decision 144), so they would have meant changing Veer itself, and two words for one thing. |
+| 3 | 2026-12-03 | **No catch-all in `check`:** every option is still covered, as Veer's decision 13 asks. | The project lead's decision, for the same reason as decision 2. Veer's `when Calm, Busy { }` already shortens long checks, and a new option is still pointed out wherever a `check` misses it. |
