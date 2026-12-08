@@ -6,7 +6,7 @@ A first design, written on 2 and 3 December 2026 to Veer 0.18. **Nothing here is
 
 The App Kit is a library that lets a Veer program open windows, show screens, draw, and play sound. It's brought in with `import`, as Veer's decision 116 sets out. Veer itself gains no app features.
 
-**What it's for:** desktop apps on Windows first, such as tools, editors, players, launchers and small utilities. Mac and Linux should come along cheaply if the layer underneath is chosen well (see *The layer underneath*).
+**What it's for:** desktop apps on Windows, such as tools, editors, players, launchers and small utilities. Mac and Linux are left for later (decision 4), so the Kit is kept easy to move: Rust pieces that run on all three, file paths written with `/`, shortcuts named by meaning (`Ctrl+S` becomes `Cmd+S` on a Mac), and Windows-only extras such as tray icons kept apart.
 
 **The ground rules it follows**, taken from Veer's own:
 
