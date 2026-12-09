@@ -23,7 +23,7 @@ The App Kit is a library that lets a Veer program open windows, show screens, dr
 flowchart TB
     app["Your app (main.vr)<br/>screens, sounds and logic, written in Veer"]
     kit["Veer App Kit<br/>the host's library, imported as &quot;app&quot;"]
-    host["Host (Rust)<br/>runs the Luau that Veer becomes<br/>windows, text and drawing: egui on wgpu<br/>layout: Taffy (CSS Flexbox and Grid)<br/>sound: kira or rodio; dialogs: rfd"]
+    host["Host (Rust)<br/>runs the Luau that Veer becomes<br/>windows, text and drawing: egui on wgpu<br/>layout: Taffy (CSS Flexbox and Grid)<br/>sound: kira; dialogs: rfd"]
     os["Windows: screen, speakers, files"]
     engine["Veer Game Engine<br/>games use the same host pieces"]
     app -- import --> kit
@@ -138,9 +138,9 @@ link App.Waking: refreshList;        -- the app came back to the front
 | a state: `WindowState = [Normal, Minimised, Maximised, Fullscreen]` | read from anywhere; changed through `maximise()`, `fullscreen()` and the like, as Veer asks |
 | events `Closing()`, `Closed()`, `Resized(Vector2 size)`, `FilesDropped(Array(string) paths)` | linked like any event |
 
-**The app's life** is a state on `App`: `[Starting, Running, Closing]`. `enter` and `exit` on it give an app one place for start-up and clean-up. Veer's own `quit;` ends the app; the Kit runs `exit Running` and closes every window first.
+**The app's life** is a state on `App`: `[Starting, Running, Closing]`. `enter` and `exit` on it give an app one place for start-up and clean-up. Veer's own `quit;` ends the app, asking first (decision 11): each window gets `Closing`, so unsaved work can be saved or the quit refused with `stayOpen()`. Then the Kit runs `exit Running` and closes every window.
 
-**Frames.** Veer already has a frame loop, and a program ends when nothing is left to happen. For an app, an open window counts as something happening, so the app runs until its last window closes or `quit;` runs. Games redraw every frame; apps shouldn't, or a laptop's battery drains while a window sits still. So the Kit redraws only when something changes: a field, a tween, a timer. Whether `update` should also pause when nothing moves is an open question.
+**Frames.** Veer already has a frame loop, and a program ends when nothing is left to happen. For an app, an open window counts as something happening, so the app runs until its last window closes or `quit;` runs. Games redraw every frame; apps shouldn't, or a laptop's battery drains while a window sits still. So the Kit redraws only when something changes: a field, a tween, a timer. **`update` blocks pause too** (decision 10): they run only while a tween, timer or `redraw()` is waiting, or every frame with `App.alwaysUpdate: true`.
 
 **Problems while running** follow Veer's decision 129: without `strict;`, a problem stops only the method or event that hit it, and the app carries on. That suits apps well: a broken button shouldn't close a document with unsaved work.
 
@@ -253,7 +253,7 @@ module Clock like Canvas {
 }
 ```
 
-Veer says a call names all its values or none, so drawing calls with options name every value. That's long for drawing; see [OPEN.md](OPEN.md), question 1.
+Veer says a call names all its values or none, so drawing calls with options name every value. The project lead has asked Veer to allow plain values first and named ones after (decision 9): `circle(mid, 80, fill: "#eee")`. Until Veer builds it, drawing calls are written as above.
 
 | Canvas tool | Draws |
 | --- | --- |
@@ -296,7 +296,7 @@ A `link` goes to a module's event, so a shortcut is a small module of its own (`
 
 **Big files stay fast:** the editor only draws the lines on screen, so a file of a million lines opens as quickly as a short one.
 
-**Colouring code** comes from a language description, a data block listing its words, comments and text. A new language is a library that supplies one. With `marks`, an editor could show `veer check --json` mistakes as you type, which is the start of an editor for Veer written in Veer.
+**Colouring code and marks come in the first version** (decision 13), with the rest of the Editor. Colouring comes from a language description, a data block listing its words, comments and text. A new language is a library that supplies one. With `marks`, an editor could show `veer check --json` mistakes as you type, which is the start of an editor for Veer written in Veer.
 
 ## Audio
 
@@ -328,12 +328,12 @@ link song.Finished: playNext;
 
 ## Networking
 
-**Recommendation: networking is its own library, `"net"`, used by apps and games alike.** Leaderboards, updates and multiplayer need it as much as apps do, so it shouldn't live inside the App Kit. Every call is `async`, so a slow connection never freezes a window or a game.
+**Networking is part of the App Kit** (decision 12), imported from `"app"` like everything else. Games would get their own networking from the engine later. Every call is `async`, so a slow connection never freezes a window.
 
 **Asking a server, and getting an answer** (the web's usual way, called HTTP):
 
 ```
-import Web from "net";          -- a library both hosts give, the engine and the App Kit
+import Web from "app";
 
 data Weather {
     float temperature;
@@ -360,7 +360,7 @@ chat.write("Hello!");
 
 A connection has a state, `[Connecting, Open, Closed]`, and the events `Received(string text)` and `Lost(string reason)`. Its method is `write`, not `send`, because `send` is already a Veer word for events.
 
-**Later:** fast-action multiplayer for games, where every millisecond counts, needs a different kind of connection (UDP). It belongs in the same library, and is a big piece of design on its own.
+**Not here:** fast-action multiplayer for games, where every millisecond counts, needs a different kind of connection (UDP). That belongs to the engine, not the App Kit.
 
 **Underneath:** the engine already includes ureq for HTTP. A library such as tungstenite would add the lasting connections.
 
@@ -431,7 +431,7 @@ The library's own versions stand in when there's no host, so `veer check` and `v
 
 Option A would get apps running soonest, but egui has a fixed look of its own, and restyling it can't reach CSS's freedom. Option E keeps A's shared pieces and adds that freedom, without putting a web browser inside every app as C would. The Kit's Veer side (parts, styles, events) doesn't depend on egui, so the drawing could still move to option B later without any app having to change.
 
-**Sound** isn't in the engine yet. A Rust sound library such as kira or rodio would serve both: kira is built for games, with mixing groups and smooth fades, and suits the channels above. Which one should be decided together with the engine's sound.
+**Sound uses kira** (decision 14), a Rust sound library built for games, with mixing groups and smooth fades that suit the channels above. Sound isn't in the engine yet; using kira there too would let both share one library.
 
 Sources: the engine's Cargo.toml and README, read 2 December 2026 ([Veer Game Engine](https://github.com/Rhyslos/Veer-Game-Engine)); Veer's rulebook, DECISIONS.md and CHANGELOG.md at 0.18 ([Veer](https://github.com/Rhyslos/Veer)).
 

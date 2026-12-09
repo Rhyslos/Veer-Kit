@@ -4,7 +4,7 @@ The order the App Kit is built in, one version per step, as Veer does it. Each v
 
 ## Before building
 
-**Decide what blocks building:** the sound library ([OPEN.md](OPEN.md), question 7). The layer underneath is decided (decision 7). The rest can be decided along the way.
+**Nothing blocks building.** The layer underneath (decision 7) and the sound library (decision 14) are decided. The rest can be decided along the way.
 
 ## Versions
 
@@ -16,14 +16,14 @@ The order the App Kit is built in, one version per step, as Veer does it. Each v
 | 0.4 | The computer around the app | `Files`, `Dialogs`, `Clipboard`, `Shortcut`, and settings through `Save`. A real tool, such as a notes app, can be built from here. |
 | 0.5 | Sound | `Sound`, channels and fades. |
 | 0.6 | Drawing | `Canvas` and the pointer events. |
-| 0.7 | Bigger parts | `List`, `Tabs`, `Menu`, `Picture`, and the `Editor`. |
+| 0.7 | Bigger parts | `List`, `Tabs`, `Menu`, `Picture`, and the `Editor`, with code colouring and marks for mistakes. |
 | 0.8 | Handing apps out | `veer build --app`, making one `.exe` to give to someone else. |
 
 ## After that
 
 In no fixed order:
 
-- **Networking,** as its own library, `"net"`, shared with the engine.
+- **Networking,** in the App Kit: asking servers, downloads, and lasting connections.
 - **Notifications and tray icons.**
 - **Web apps,** with the host built for WebAssembly.
 - **Mac and Linux** (decision 4).
