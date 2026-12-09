@@ -10,7 +10,7 @@ The App Kit is a library that lets a Veer program open windows, show screens, dr
 
 **The ground rules it follows**, taken from Veer's own:
 
-- **Built from Veer's own ideas.** Screens are assemblies, buttons are modules, looks are data blocks attached to states, and clicks are events you `link`. Someone who knows Veer for games already knows most of the Kit.
+- **Built from Veer's own ideas.** Screens are assemblies, buttons are modules, looks are styles, and clicks are events you `link`. Someone who knows Veer for games already knows most of the Kit.
 - **No new keywords.** Everything the Kit adds is a module, a state, a data block or an event. It's a host's library, as Veer's rulebook section 18 sets out for any host.
 - **Mistakes in plain words.** The Kit's own messages follow Veer's decision 117: what went wrong, the line, and how to write it right.
 - **Versatile by building on it.** Every ready-made part is built on one module, `Part`. Your own parts build on it with `like`, and a `Canvas` draws anything the ready-made parts can't.
@@ -23,7 +23,7 @@ The App Kit is a library that lets a Veer program open windows, show screens, dr
 flowchart TB
     app["Your app (main.vr)<br/>screens, sounds and logic, written in Veer"]
     kit["Veer App Kit<br/>the host's library, imported as &quot;app&quot;"]
-    host["Host (Rust)<br/>runs the Luau that Veer becomes<br/>windows and drawing: eframe and egui on wgpu<br/>sound: kira or rodio; dialogs: rfd"]
+    host["Host (Rust)<br/>runs the Luau that Veer becomes<br/>windows, text and drawing: egui on wgpu<br/>layout: Taffy (CSS Flexbox and Grid)<br/>sound: kira or rodio; dialogs: rfd"]
     os["Windows: screen, speakers, files"]
     engine["Veer Game Engine<br/>games use the same host pieces"]
     app -- import --> kit
@@ -181,18 +181,7 @@ method addNote() {
 }
 ```
 
-**Looks** are a data block, `Look`, with colours, corner size, padding, font and text size. A part's states each get a `Look` attached, as in Veer's rulebook section 13:
-
-```
-attach Look: ButtonState {
-    Normal:   { background: "#2d6cdf", text: "#ffffff", corners: 6 };
-    Hovered:  { background: "#3b7bf0", text: "#ffffff", corners: 6 };
-    Pressed:  { background: "#1f56b8", text: "#ffffff", corners: 6 };
-    Disabled: { background: "#9aa7bd", text: "#e8ecf3", corners: 6 };
-}
-```
-
-A **theme** is a set of looks for every part, swapped with `App.theme: Themes.Dark;`. The Kit comes with a light and a dark theme that follow Windows' own setting. How a theme sits beside attached looks, which are fixed, is an open question.
+**Looks** come from styles, described in the next section.
 
 **Your own parts** build on `Part` or on a ready-made one: `module ColourPicker like Part { … }`. That's how the Kit stays versatile without growing: whatever it lacks, an app or another library can add.
 
@@ -202,6 +191,48 @@ A **theme** is a set of looks for every part, swapped with `App.theme: Themes.Da
 - **`base.paint()`** lets your own part draw what the part it's built on draws, then add to it.
 - **Abilities** describe what different parts can do alike: `ability Focusable { method focus(); }`, then `module ColourPicker like Part can Focusable`. Keyboard navigation can then move through anything that `can Focusable`, ready-made or your own.
 - **`static`** suits counts and shared settings, such as `Window.count` for how many windows are open.
+
+## Styling: as versatile as CSS
+
+**A proposal, not decided yet** (see [OPEN.md](OPEN.md)). The goal, set by the project lead: styling as versatile as CSS and Tailwind, so any look a web page can have, an app can have too.
+
+**A style is a module, `Style`,** not a data block. A data block needs every value written out every time, which would be unbearable for a look with thirty settings. A module keeps a default for everything you don't name, as CSS does:
+
+```
+Style card: new Style { padding: Space.s4, corners: 8, background: Colours.white };
+Style primary: new Style { background: Colours.blue500, text: Colours.white };
+
+saveButton.style: [card, primary];      -- later ones win, as in CSS
+```
+
+- **Only what you name changes;** everything else keeps its default.
+- **A style is shared, like a CSS class.** Change `card` once and every part using it updates, since modules are shared and data is copied (Veer's rulebook section 13).
+- **A list of styles combines them** in order, as Tailwind's `class="p-4 rounded bg-blue-500"` does. Later styles win where they name the same thing.
+
+**What a style can set,** the same ground CSS covers:
+
+| Group | Settings |
+| --- | --- |
+| Size | `width`, `height`, `minWidth`, `maxWidth` and the like: a number, `Size.grow`, or `Size.fit` (as small as its insides) |
+| Layout of its insides | `direction` (row or column), `gap`, `align`, `justify`, `wrap`, and `columns` and `rows` for grids |
+| Space | `padding`, `margin` |
+| Colour | `background` (a colour or a gradient), `text`, `opacity` |
+| Edges | `border`, `borderColour`, `corners`, `shadow` |
+| Text | `font`, `textSize`, `weight`, `lineHeight`, `textAlign` |
+| Movement | `transition`: seconds to slide between looks, using Veer's own tweens |
+
+**Ready-made scales,** like Tailwind's, so an app's spacing and colours stay consistent: `Space.s1` to `Space.s16`, `Colours.blue50` to `Colours.blue900` (and every other colour), `Text.small` to `Text.huge`, `Corners.small` to `Corners.round`. **A theme** changes what those scales hold, so swapping a theme with `App.theme: Themes.Dark;` changes every part that uses them. The Kit comes with a light and a dark theme that follow Windows' own setting.
+
+**States,** like CSS's `:hover`: a part's `hover`, `pressed`, `focus` and `disabled` each take a style, which changes only what it names.
+
+```
+saveButton.hover: new Style { background: Colours.blue600 };
+saveButton.disabled: new Style { opacity: 0.5 };
+```
+
+**Screen sizes,** like CSS breakpoints: a part's `narrow` and `wide` styles are used when its window is narrower or wider than the app's breakpoint, so one screen can rearrange itself as its window is resized.
+
+**Checked before running.** Tailwind's short codes (`"p-4 bg-blue-500"`) are text, so Veer couldn't check them before the app runs: a misspelt code would only fail while running. Names such as `Space.s4` are a little longer, but they're checked before running, and Ledger can suggest them as you type.
 
 ## Drawing: the Canvas
 
@@ -360,7 +391,7 @@ Beyond drawing and sound, most Windows apps need the pieces below. Each is a rea
 
 ## The layer underneath
 
-**Recommendation: build the Kit's host on the same Rust pieces the Veer Game Engine already uses, so apps and games share one window, drawing and file-dialog layer.** Luau can't open a window, draw or play a sound by itself. So the Kit needs a small Rust program around Luau, a *host*, that does those things when the Kit asks.
+**Recommendation (changed 9 December, for styling as versatile as CSS): option E below, the engine's own pieces for windows and drawing, with Taffy for CSS's own layout, and every part drawn by the Kit itself.** Luau can't open a window, draw or play a sound by itself. So the Kit needs a small Rust program around Luau, a *host*, that does those things when the Kit asks.
 
 **How the App Kit reaches the host: already built, as Veer's rulebook section 18.** Since Veer 0.11, a host gives Veer a library: an ordinary Veer file, brought in with `import` like any other (the engine's is `"game"`). The host then fills in that library's methods with its own Rust versions. No new words are needed in the language, which section 18 requires.
 
@@ -392,12 +423,13 @@ The library's own versions stand in when there's no host, so `veer check` and `v
 
 | Option | Good | Bad |
 | --- | --- | --- |
-| **A. The engine's stack: eframe and egui on wgpu, rfd for dialogs** (recommended) | Already in the engine, so one layer for both. Many ready-made controls, screen-reader support through AccessKit, and redraws only when something changes. | egui has a look of its own, and deep restyling is limited. It redraws a whole window at a time rather than single parts. |
+| A. The engine's stack: eframe and egui on wgpu, rfd for dialogs | Already in the engine, so one layer for both. Many ready-made controls, screen-reader support through AccessKit, and redraws only when something changes. | egui has a look of its own, and deep restyling is limited. It redraws a whole window at a time rather than single parts. |
 | B. Our own drawing on wgpu, with separate libraries for windows, text and screen readers | Full control of every pixel and the look. | Months of work before the first button, and screen readers and other languages are hard to get right. |
 | C. A web view inside a window (as Tauri does) | Web pages can do anything on screen. | Two worlds to bridge, a heavy program, and a step towards web development inside the app kit. |
 | D. Windows' own controls | Looks exactly like Windows. | Windows only, and an old, awkward base to build on. |
+| **E. The engine's pieces, Taffy for layout, and parts drawn by the Kit** (recommended) | Taffy is a Rust library that lays things out exactly as CSS's Flexbox and Grid do. egui still gives windows, text and screen-reader support, and its drawing tools draw corners, borders and shadows. Every look CSS can make, the Kit can make. | More work than plain egui: every part's drawing and behaviour is the Kit's own. |
 
-Option A gets apps running soonest and shares work with the engine. The Kit's Veer side (parts, looks, events) doesn't depend on egui. So if egui's look ever becomes a limit, the host could move to option B without any app having to change.
+Option A would get apps running soonest, but egui has a fixed look of its own, and restyling it can't reach CSS's freedom. Option E keeps A's shared pieces and adds that freedom, without putting a web browser inside every app as C would. The Kit's Veer side (parts, styles, events) doesn't depend on egui, so the drawing could still move to option B later without any app having to change.
 
 **Sound** isn't in the engine yet. A Rust sound library such as kira or rodio would serve both: kira is built for games, with mixing groups and smooth fades, and suits the channels above. Which one should be decided together with the engine's sound.
 
