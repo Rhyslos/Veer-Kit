@@ -194,7 +194,7 @@ method addNote() {
 
 ## Styling: as versatile as CSS
 
-**A proposal, not decided yet** (see [OPEN.md](OPEN.md)). The goal, set by the project lead: styling as versatile as CSS and Tailwind, so any look a web page can have, an app can have too.
+**Decided 9 December** (decisions 6 and 8). The goal, set by the project lead: styling as versatile as CSS and Tailwind, so any look a web page can have, an app can have too.
 
 **A style is a module, `Style`,** not a data block. A data block needs every value written out every time, which would be unbearable for a look with thirty settings. A module keeps a default for everything you don't name, as CSS does:
 
@@ -391,7 +391,7 @@ Beyond drawing and sound, most Windows apps need the pieces below. Each is a rea
 
 ## The layer underneath
 
-**Recommendation (changed 9 December, for styling as versatile as CSS): option E below, the engine's own pieces for windows and drawing, with Taffy for CSS's own layout, and every part drawn by the Kit itself.** Luau can't open a window, draw or play a sound by itself. So the Kit needs a small Rust program around Luau, a *host*, that does those things when the Kit asks.
+**Decided 9 December (decision 7): option E below, the engine's own pieces for windows and drawing, with Taffy for CSS's own layout, and every part drawn by the Kit itself,** so styling can be as versatile as CSS. Luau can't open a window, draw or play a sound by itself. So the Kit needs a small Rust program around Luau, a *host*, that does those things when the Kit asks.
 
 **How the App Kit reaches the host: already built, as Veer's rulebook section 18.** Since Veer 0.11, a host gives Veer a library: an ordinary Veer file, brought in with `import` like any other (the engine's is `"game"`). The host then fills in that library's methods with its own Rust versions. No new words are needed in the language, which section 18 requires.
 
@@ -427,7 +427,7 @@ The library's own versions stand in when there's no host, so `veer check` and `v
 | B. Our own drawing on wgpu, with separate libraries for windows, text and screen readers | Full control of every pixel and the look. | Months of work before the first button, and screen readers and other languages are hard to get right. |
 | C. A web view inside a window (as Tauri does) | Web pages can do anything on screen. | Two worlds to bridge, a heavy program, and a step towards web development inside the app kit. |
 | D. Windows' own controls | Looks exactly like Windows. | Windows only, and an old, awkward base to build on. |
-| **E. The engine's pieces, Taffy for layout, and parts drawn by the Kit** (recommended) | Taffy is a Rust library that lays things out exactly as CSS's Flexbox and Grid do. egui still gives windows, text and screen-reader support, and its drawing tools draw corners, borders and shadows. Every look CSS can make, the Kit can make. | More work than plain egui: every part's drawing and behaviour is the Kit's own. |
+| **E. The engine's pieces, Taffy for layout, and parts drawn by the Kit** (chosen) | Taffy is a Rust library that lays things out exactly as CSS's Flexbox and Grid do. egui still gives windows, text and screen-reader support, and its drawing tools draw corners, borders and shadows. Every look CSS can make, the Kit can make. | More work than plain egui: every part's drawing and behaviour is the Kit's own. |
 
 Option A would get apps running soonest, but egui has a fixed look of its own, and restyling it can't reach CSS's freedom. Option E keeps A's shared pieces and adds that freedom, without putting a web browser inside every app as C would. The Kit's Veer side (parts, styles, events) doesn't depend on egui, so the drawing could still move to option B later without any app having to change.
 
