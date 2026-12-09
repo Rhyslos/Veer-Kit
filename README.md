@@ -22,5 +22,6 @@ end
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | The design so far: windows, parts, drawing, text editing, sound, networking, and the layer underneath. |
 | [OPEN.md](OPEN.md) | Questions still to decide, each with a recommendation. |
+| [ROADMAP.md](ROADMAP.md) | The order the Kit is built in, one version per step. |
 | [DECISIONS.md](DECISIONS.md) | Every decision, each with its date and reason. |
 | [CLAUDE.md](CLAUDE.md) | Working notes for Claude sessions. |
