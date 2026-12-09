@@ -4,7 +4,7 @@ The order the App Kit is built in, one version per step, as Veer does it. Each v
 
 ## Before building
 
-**Decide what blocks building:** the layer underneath, the licence, and the sound library ([OPEN.md](OPEN.md), questions 6, 9 and 10). The rest can be decided along the way.
+**Decide what blocks building:** the layer underneath and the sound library ([OPEN.md](OPEN.md), questions 6 and 9). The rest can be decided along the way.
 
 ## Versions
 
