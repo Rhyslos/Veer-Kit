@@ -12,7 +12,7 @@ The order the App Kit is built in, one version per step, as Veer does it. Each v
 | --- | --- | --- |
 | 0.1 | A window opens | The Rust host around Veer, the `"app"` library with `Window`, and `veer run` showing an empty window that closes properly. |
 | 0.2 | Parts and layout | `Label`, `Button`, `TextBox`, `CheckBox`, `Slider`, `Column` and `Row`, with clicks arriving through `link`. The first real app. |
-| 0.3 | Looks and themes | `Look`, light and dark themes, and your own parts built on `Part`. How UI pieces are designed fits here. |
+| 0.3 | Looks and themes | `Style`, the ready-made scales, light and dark themes, states and screen sizes, and your own parts built on `Part`. |
 | 0.4 | The computer around the app | `Files`, `Dialogs`, `Clipboard`, `Shortcut`, and settings through `Save`. A real tool, such as a notes app, can be built from here. |
 | 0.5 | Sound | `Sound`, channels and fades. |
 | 0.6 | Drawing | `Canvas` and the pointer events. |
