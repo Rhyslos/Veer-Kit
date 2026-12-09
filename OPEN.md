@@ -23,5 +23,4 @@ Question 1 touches Veer itself, so it belongs in Veer's own OPEN.md as well.
 | 6 | Which layer underneath (options A to D in DESIGN.md)? | A, the engine's own stack (eframe and egui on wgpu), so apps and games share one layer. |
 | 7 | Is networking part of the App Kit, or its own library? | Its own library, `"net"`, given by both the engine and the App Kit's host. HTTP and lasting connections first; fast multiplayer later. |
 | 8 | Is the Editor part in the first version of the App Kit? | Yes, without code colouring at first. Colouring and marks come next, Veer's own language first. |
-| 9 | Which licence does the Kit use? | MIT, the same as Veer (Veer's decision 111): apps made with the Kit belong to whoever made them. |
-| 10 | Which sound library underneath? | kira, decided together with the engine's sound, so both use one. |
+| 9 | Which sound library underneath? | kira, decided together with the engine's sound, so both use one. |

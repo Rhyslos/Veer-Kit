@@ -25,3 +25,10 @@ end
 | [ROADMAP.md](ROADMAP.md) | The order the Kit is built in, one version per step. |
 | [DECISIONS.md](DECISIONS.md) | Every decision, each with its date and reason. |
 | [CLAUDE.md](CLAUDE.md) | Working notes for Claude sessions. |
+| [LICENSE](LICENSE) | The MIT licence. |
+
+## Licence
+
+The App Kit is open source under the [MIT licence](LICENSE), the same as Veer: anyone may use, change, share and sell it, as long as the copyright notice comes along with the Kit's own code.
+
+**Apps made with the Kit belong to whoever made them,** under any licence they like, paid or free, open or closed.
