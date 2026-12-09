@@ -11,14 +11,4 @@ Questions the App Kit's design still needs answered, each with Claude's recommen
 
 ## Still to decide
 
-Question 1 touches Veer itself, so it belongs in Veer's own OPEN.md as well.
-
-| # | Question | Recommendation |
-| --- | --- | --- |
-| 1 | A call names all its values or none. Drawing calls then get long: `circle(at: mid, radius: 80, fill: …)`. | Allow plain values first and named ones after: `circle(mid, 80, fill: "#eee")`. Keeping the rule as it is also works, just more wordy. |
-| 2 | Should `update` blocks pause in an app while nothing is moving, to save battery? | Yes, in apps only: `update` runs while a tween, timer or `redraw()` is waiting, or always with `App.alwaysUpdate: true`. |
-| 3 | Should `quit;` in an app close at once, or ask each window first? | Ask first: each window gets `Closing`, so unsaved work can be saved or the quit refused. |
-| 4 | What is the library called? | The Veer App Kit, imported as `"app"`, as the engine's is `"game"`. |
-| 5 | Is networking part of the App Kit, or its own library? | Its own library, `"net"`, given by both the engine and the App Kit's host. HTTP and lasting connections first; fast multiplayer later. |
-| 6 | Is the Editor part in the first version of the App Kit? | Yes, without code colouring at first. Colouring and marks come next, Veer's own language first. |
-| 7 | Which sound library underneath? | kira, decided together with the engine's sound, so both use one. |
+Nothing right now. New questions are added here as building raises them.
